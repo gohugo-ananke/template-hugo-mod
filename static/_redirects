@@ -1,0 +1,3 @@
+# Redirect only the retired Ananke demo, not sites created from this template.
+https://ananke-theme.netlify.app/* https://gohugo-ananke.github.io/documentation/:splat 301!
+http://ananke-theme.netlify.app/* https://gohugo-ananke.github.io/documentation/:splat 301!
