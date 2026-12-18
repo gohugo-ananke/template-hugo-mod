@@ -229,6 +229,10 @@ jobs:
           (steps.current.outputs.version != steps.ananke.outputs.version || github.event_name == 'workflow_dispatch') &&
           steps.update.outputs.exit_code == '0'
         shell: bash
+        env:
+          # Checkout runs with persist-credentials: false, so that `npm run update`
+          # cannot read the token. Give the token to `git push` only.
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -Eeuo pipefail
 
@@ -242,7 +246,11 @@ jobs:
 
           git add --all
           git commit -m "chore(update): upgrade to Ananke version ${{ steps.ananke.outputs.version }}"
-          git push
+          auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w 0)"
+          echo "::add-mask::${auth_header#AUTHORIZATION: basic }"
+
+          git -c "http.https://github.com/.extraheader=${auth_header}" \
+            push origin "HEAD:${GITHUB_REF_NAME}"
 
           echo "changed=true" >> "${GITHUB_OUTPUT}"
 
