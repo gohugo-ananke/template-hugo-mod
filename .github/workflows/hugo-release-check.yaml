@@ -26,7 +26,9 @@ env:
   ISSUE_ASSIGNEES: davidsneighbour
 
   HUGO_EXTENDED: "false"
-  HUGO_BUILD_COMMAND: hugo --printI18nWarnings --printPathWarnings --printUnusedTemplates
+  # Do not add --printUnusedTemplates: a site never uses every theme template, and
+  # each unused template would be reported as a build problem.
+  HUGO_BUILD_COMMAND: hugo --printI18nWarnings --printPathWarnings
 
   ANANKE_MODULE_PATH: github.com/gohugo-ananke/ananke/v2
   ANANKE_MODULE_VERSION: latest
